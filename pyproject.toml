@@ -1,0 +1,43 @@
+[project]
+name = "cobblestone"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ingmar Steen" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pylast>=7.0.2",
+    "typer>=0.21.1",
+]
+
+[project.scripts]
+cobblestone = "cobblestone:app"
+
+[build-system]
+requires = ["uv_build>=0.9.27,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pre-commit>=4.5.1",
+]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "W191", "E111", "E114", "E117", "D206", "D300", "Q000", "Q001", "Q002", "Q003", "COM812", "COM819", # https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules
+    "D", "BLE001", "E501",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ARG001", "PLR2004", "S101"]
+
+[tool.mypy]
+ignore_missing_imports = true
+strict = true
+strict_optional = true
+allow_subclassing_any = true
+allow_untyped_decorators = true
