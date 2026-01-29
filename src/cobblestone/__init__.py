@@ -1,3 +1,3 @@
-import typer
+from cobblestone.cli import app
 
-app = typer.Typer()
+__all__ = ["app"]
