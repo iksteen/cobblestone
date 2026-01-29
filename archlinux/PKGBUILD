@@ -1,0 +1,27 @@
+pkgname=cobblestone-git
+_reponame=cobblestone
+pkgver=f71a1b9
+pkgrel=1
+pkgdesc="Scrobble Rockbox playback logs to Last.fm or Libre.fm"
+arch=("any")
+url="https://github.com/iksteen/cobblestone"
+license=("unknown")
+depends=("python" "python-pylast" "python-typer")
+makedepends=("git" "python-build" "python-installer" "python-uv-build")
+source=("git+https://github.com/iksteen/cobblestone.git")
+sha256sums=("SKIP")
+
+pkgver() {
+  cd "${srcdir}/${_reponame}"
+  git describe --long --tags --always | sed "s/^v//;s/-/.r/;s/-/./"
+}
+
+build() {
+  cd "${srcdir}/${_reponame}"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "${srcdir}/${_reponame}"
+  python -m installer --destdir="${pkgdir}" dist/*.whl
+}
